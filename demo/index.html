@@ -3509,7 +3509,7 @@ html[data-edition="paid"] #studioSplash img {width:min(240px,84vw,60vh);animatio
 [data-edition="demo"] .settings-group:has(> [data-act="settings_journey"]) {
   display: none;
 }
-#demoShop,#demoStores a,#demoStores summary,#demoStores button{
+#demoShop,#demoStores a,#demoStores button{
  display:block;box-sizing:border-box;cursor:pointer;background:#ffdd98;color:#42273a;
  border:3px solid #39213b;box-shadow:inset 0 3px #fff0c9,inset 0 -4px #db935d,0 3px #251933;
  padding:10px 4px 12px;text-align:center;font:bold 15px system-ui;text-decoration:none;border-radius:8px
@@ -3518,10 +3518,10 @@ html[data-edition="paid"] #studioSplash img {width:min(240px,84vw,60vh);animatio
 #demoStores{width:min(76vw,310px);max-height:78dvh;text-align:center;background:#392742;color:#fff0d5;border:4px solid #ffc679;outline:4px solid #281929;box-shadow:inset 0 0 0 3px #9c5650;padding:22px;border-radius:10px}
 #demoStores::backdrop{background:#180e26bb}
 #demoStores b{color:#ffc365}#demoStores h2{font-size:20px}
-#demoStores p,#demoStores small{line-height:1.5;word-break:keep-all}
-#demoStores a,#demoStores summary,#demoStores button{width:100%;margin:12px auto}
+#demoStores p{line-height:1.5;word-break:normal;text-wrap:balance}
+#demoStores a,#demoStores button{width:100%;margin:12px auto}
 #demoStores button{background:#afc9ef;box-shadow:inset 0 -4px #7685b0}
-#demoStores summary{list-style:none}
+#demoStores{overflow-y:auto;overflow-wrap:anywhere}
 #demoShop:active,#demoStores a:active{transform:translateY(3px)}
 
 </style></head><body>
@@ -9726,18 +9726,43 @@ $('sound').addEventListener('click',()=>{if(muted)discardEffects()});
 <script>
 const demoStores = document.createElement('dialog');
 demoStores.id='demoStores';
-demoStores.innerHTML='<b>★ ★ ★</b><h2></h2><p></p><a target="_blank" rel="noopener" href="https://apps.apple.com/app/id6846419105">App Store</a><details><summary>Google Play</summary><small></small><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.songistore.seattrouble">Google Play ↗</a></details><form method="dialog"><button></button></form>';
+demoStores.innerHTML='<b>★ ★ ★</b><h2></h2><p></p><a target="_blank" rel="noopener" href="https://apps.apple.com/app/id6846419105">App Store</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.songistore.seattrouble">Google Play ↗</a><form method="dialog"><button></button></form>';
 document.body.append(demoStores);
-const demoKo=()=>document.documentElement.lang.startsWith('ko');
+const demoCopy = {
+ ko:['정식판','한 번 구매하면 광고 없이 오프라인에서도 즐길 수 있어요.','돌아가기','사건 선택'],
+ en:['Full game','Buy once and play offline without ads.','Back','Levels'],
+ ja:['製品版','一度購入すれば、広告なしでオフラインでも遊べます。','戻る','ステージ選択'],
+ 'zh-TW':['完整版','一次買斷，沒有廣告，離線也能玩。','返回','選擇關卡'],
+ 'zh-CN':['完整版','一次购买，无广告，离线也能玩。','返回','选择关卡'],
+ es:['Juego completo','Compra una vez y juega sin conexión ni anuncios.','Volver','Niveles'],
+ 'pt-BR':['Jogo completo','Compre uma vez e jogue offline, sem anúncios.','Voltar','Fases'],
+ fr:['Jeu complet','Un seul achat pour jouer hors ligne et sans publicité.','Retour','Niveaux'],
+ de:['Vollversion','Einmal kaufen und offline ohne Werbung spielen.','Zurück','Levelauswahl'],
+ it:['Gioco completo','Acquista una volta e gioca offline senza pubblicità.','Indietro','Livelli'],
+ nl:['Volledig spel','Koop één keer en speel offline zonder reclame.','Terug','Levels'],
+ pl:['Pełna wersja','Kup raz i graj offline bez reklam.','Wróć','Wybór poziomu'],
+ cs:['Plná verze','Zaplaťte jednou a hrajte offline bez reklam.','Zpět','Výběr úrovně'],
+ sv:['Hela spelet','Köp en gång och spela offline utan reklam.','Tillbaka','Banor'],
+ da:['Hele spillet','Køb én gang og spil offline uden reklamer.','Tilbage','Baner'],
+ fi:['Koko peli','Osta kerran ja pelaa ilman verkkoyhteyttä ja mainoksia.','Takaisin','Kentät'],
+ ru:['Полная версия','Купите один раз и играйте без интернета и рекламы.','Назад','Выбор уровня'],
+ uk:['Повна версія','Придбайте один раз і грайте без інтернету й реклами.','Назад','Вибір рівня'],
+ tr:['Tam sürüm','Bir kez satın alın, reklamsız ve çevrimdışı oynayın.','Geri','Bölümler'],
+ ar:['اللعبة الكاملة','اشترِ اللعبة مرة واحدة والعب بلا إعلانات ودون اتصال بالإنترنت.','رجوع','اختيار المرحلة'],
+ hi:['पूरा गेम','एक बार खरीदें और बिना विज्ञापनों के ऑफ़लाइन खेलें।','वापस','लेवल चुनें'],
+ id:['Versi lengkap','Beli sekali dan mainkan secara offline tanpa iklan.','Kembali','Pilih level'],
+ vi:['Bản đầy đủ','Mua một lần, chơi ngoại tuyến không có quảng cáo.','Quay lại','Chọn màn'],
+ th:['เกมฉบับเต็ม','ซื้อครั้งเดียว เล่นออฟไลน์ได้โดยไม่มีโฆษณา','กลับ','เลือกด่าน'],
+ ro:['Jocul complet','Cumpără o dată și joacă offline, fără reclame.','Înapoi','Alege nivelul']
+};
+const demoText=()=>demoCopy[document.documentElement.lang] || demoCopy.en;
 function demoOffer(end){
- const ko=demoKo();
- for(const [tag,value] of Object.entries({
- h2:end?(ko?'10개 사건을 모두 해결했어요!':'All 10 puzzles solved!'):'Seat Trouble',
- p:ko?'정식판에서 새로운 500판과 특별 여행 45판을 만나보세요. 한 번 구매하면 광고 없이 오프라인에서도 즐길 수 있어요.':'500 new puzzles and 45 bonus stages. One purchase, no ads. Play offline.',
- small:ko?'아직 출시되지 않은 지역에서는 페이지가 열리지 않을 수 있어요.':'The store page may be unavailable until launch in your region.',
- button:ko?'돌아가기':'Back'
- }))demoStores.querySelector(tag).textContent=value;
- demoStores.querySelector('details').open=false;
+ const [title,description,back]=demoText();
+ demoStores.dir=document.documentElement.lang==='ar'?'rtl':'ltr';
+ demoStores.querySelector('b').textContent=end?'★ 10 / 10 ★':'★ ★ ★';
+ demoStores.querySelector('h2').textContent=title;
+ demoStores.querySelector('p').textContent=description;
+ demoStores.querySelector('button').textContent=back;
  demoStores.showModal();
 }
 const shop=document.createElement('button');
@@ -9751,7 +9776,7 @@ render=()=>{
  renderDemoCase();
  if(!complete||ix!==ORDER.at(-1)){demoShown=false;return}
  $('resultTitle').textContent='DEMO · 10 / 10';
- $('next').textContent=demoKo()?'사건 선택':'Levels';
+ $('next').textContent=demoText()[3];
  if(!demoShown){
   demoShown=true;
   setTimeout(()=>{if(complete&&ix===ORDER.at(-1)&&!demoStores.open)demoOffer(true)},1400);
