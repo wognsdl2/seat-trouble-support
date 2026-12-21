@@ -5519,7 +5519,14 @@ const SeatLocale = (() => {
   function fromCatalog(index){
     return SEAT_REVIEWED[selected]?.[SEAT_TEXT_KEYS[index]]||SEAT_TEXTS[selected]?.[index]||SEAT_TEXTS.en?.[index];
   }
+  const demoJa=new Map([
+    ['케이크를 배달원 옆에 놓으면 배달이 시작돼요. 손님 옆자리도 비워 주세요.','ケーキを配達員の隣に置くと配達が始まります。お客さんの隣の席も空けておきましょう。'],
+    ['두 아기 오리가 엄마 옆까지 걸어갈 길을 만들어 주세요.','アヒルの子が2羽ともお母さんの隣まで歩けるように、道を空けましょう。'],
+    ['두 아기 오리와 배달원의 길을 함께 열어 주세요.','アヒルの子2羽と配達員が通れるように、道を空けましょう。']
+  ]);
   function translated(value, depth=0){
+    if(selected==='ja'&&demoJa.has(value))return demoJa.get(value);
+    if(depth<5&&/\s+✓$/.test(value))return translated(value.replace(/\s+✓$/,''),depth+1)+' ✓';
     if(selected==='ko'||!korean.test(value))return value;
     const source=normalize(value);
     if(source==='피날레'){
