@@ -10905,7 +10905,7 @@ $('sound').addEventListener('click',()=>{if(muted)discardEffects()});
 <script>
 const demoStores = document.createElement('dialog');
 demoStores.id='demoStores';
-demoStores.innerHTML='<b>★ ★ ★</b><h2></h2><p></p><a target="_blank" rel="noopener" href="https://apps.apple.com/app/id6846419105">App Store</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.songistore.seattrouble">Google Play ↗</a><form method="dialog"><button></button></form>';
+demoStores.innerHTML='<b>★ ★ ★</b><div id="demoCompletion" hidden data-i18n-skip><h2>全30問クリア！</h2><p>最後まで遊んでいただき、ありがとうございます！</p></div><h2></h2><p></p><a target="_blank" rel="noopener" href="https://apps.apple.com/app/id6846419105">App Store</a><a target="_blank" rel="noopener" href="https://play.google.com/store/apps/details?id=com.songistore.seattrouble">Google Play ↗</a><form method="dialog"><button></button></form>';
 document.body.append(demoStores);
 const demoCopy = {
  ko:['정식판','한 번 구매하면 광고 없이 오프라인에서도 즐길 수 있어요.','돌아가기','사건 선택'],
@@ -10939,8 +10939,9 @@ function demoOffer(end){
  const [title,description,back]=demoText();
  demoStores.dir=document.documentElement.lang==='ar'?'rtl':'ltr';
  demoStores.querySelector('b').textContent=end?'★ ' + L.length + ' / ' + L.length + ' ★':'★ ★ ★';
- demoStores.querySelector('h2').textContent=title;
- demoStores.querySelector('p').textContent=description;
+ demoStores.querySelector('#demoCompletion').hidden=!(end&&document.documentElement.lang==='ja'&&ORDER.length===30&&ORDER.every(i=>chapterCleared(i,activeCampaignMode())));
+ demoStores.querySelector(':scope > h2').textContent=title;
+ demoStores.querySelector(':scope > p').textContent=description;
  demoStores.querySelector('button').textContent=back;
  demoStores.showModal();
 }
